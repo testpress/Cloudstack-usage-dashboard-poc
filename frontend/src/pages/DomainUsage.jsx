@@ -265,8 +265,6 @@ export default function DomainUsage() {
         <Stat label="Allocated memory" value={gbFromMb(metrics.memory)} />
         <Stat label="Root disk size" value={metrics.storage ? gbFromBytes(metrics.storage) : '—'} />
         <Stat label="Used storage" value={metrics.usedStorage ? gbFromBytes(metrics.usedStorage) : '—'} />
-        <Stat label="Current CPU utilization" value={`${metrics.currentCpuUtilization.toFixed(2)}%`} />
-        <Stat label="Current memory" value={`${metrics.currentMemory.toFixed(2)} GB`} />
         <Stat label="Cumulative upload" value={`${metrics.upload.toFixed(2)} GB`} />
         <Stat label="Cumulative download" value={`${metrics.download.toFixed(2)} GB`} />
       </div>
