@@ -1,34 +1,9 @@
-import asyncio
-from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
-
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .cloudstack_client import CloudStackClient
-from .snapshot_store import initialize, save, totals
 
-
-async def collect_snapshots() -> None:
-    while True:
-        try:
-            response = CloudStackClient().list_vms()
-            vms = response.get("listvirtualmachinesresponse", {}).get("virtualmachine", [])
-            save(vms)
-        except Exception as exc:
-            print(f"snapshot collection failed: {exc}")
-        await asyncio.sleep(60)
-
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    initialize()
-    task = asyncio.create_task(collect_snapshots())
-    yield
-    task.cancel()
-
-
-app = FastAPI(title="CloudStack Usage PoC", lifespan=lifespan)
+app = FastAPI(title="CloudStack Usage PoC")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -72,12 +47,3 @@ def vms() -> dict:
 @app.get("/api/vms/{vm_id}")
 def vm_details(vm_id: str) -> dict:
     return client().get_vm_details(vm_id)
-
-
-@app.get("/api/network-snapshots")
-def network_snapshots(
-    vm_ids: str,
-    startdate: str,
-    enddate: str,
-) -> dict:
-    return {"snapshots": totals(vm_ids.split(","), startdate, enddate)}

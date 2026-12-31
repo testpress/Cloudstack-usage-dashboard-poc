@@ -145,7 +145,6 @@ export default function DomainUsage() {
   const [error, setError] = useState(null)
   const [startDate, setStartDate] = useState(dateInput(Date.now() - 30 * 24 * 60 * 60 * 1000))
   const [endDate, setEndDate] = useState(dateInput(Date.now()))
-  const [snapshots, setSnapshots] = useState({})
 
   useEffect(() => {
     api.getDomains()
@@ -167,9 +166,6 @@ export default function DomainUsage() {
     try {
       const detail = await api.getDomainDetails(domain.id, new Date(start).toISOString(), new Date(end).toISOString())
       setDetails(detail)
-      const domainVms = vmsFrom(detail.vms)
-      const snapshotResponse = await api.getSnapshots(domainVms.map((vm) => vm.id), new Date(start).toISOString(), new Date(end).toISOString())
-      setSnapshots(snapshotResponse.snapshots || {})
     } catch (err) {
       setError(err.message)
     }
@@ -268,12 +264,12 @@ export default function DomainUsage() {
         <Stat label="Cumulative upload" value={`${metrics.upload.toFixed(2)} GB`} />
         <Stat label="Cumulative download" value={`${metrics.download.toFixed(2)} GB`} />
       </div>
-      <ResourceTable vms={vms} volumes={volumes} usage={usage} snapshots={snapshots} onSelect={openVm} />
+      <ResourceTable vms={vms} volumes={volumes} usage={usage} onSelect={openVm} />
     </section>
   )
 }
 
-function ResourceTable({ vms, volumes = [], usage = [], snapshots = {}, onSelect }) {
+function ResourceTable({ vms, volumes = [], usage = [], onSelect }) {
   return (
     <div className="overflow-x-auto rounded border border-gray-200 bg-white">
       <table className="w-full text-left text-sm">
