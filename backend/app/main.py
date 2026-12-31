@@ -17,6 +17,11 @@ def client() -> CloudStackClient:
     return CloudStackClient()
 
 
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.get("/api/summary")
 def summary() -> dict:
     return client().get_summary()

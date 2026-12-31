@@ -1,21 +1,28 @@
 # CloudStack Usage PoC
 
-Small local-only FastAPI + React dashboard for CloudStack VM and domain usage.
+Small local FastAPI + React dashboard for CloudStack VM and domain usage.
 
 ## Configure
 
-Edit `backend/.env`:
+Create `.env` (or `backend/.env`) from the example:
 
-```env
-CLOUDSTACK_API_URL=https://console.zelect.tech/client/api
-CLOUDSTACK_API_KEY=your_api_key
-CLOUDSTACK_SECRET_KEY=your_secret_key
-CLOUDSTACK_USAGE_START_DATE=1970-01-01 00:00:00
+```bash
+cp .env.example .env
 ```
 
-The API URL is the CloudStack API endpoint, not the browser dashboard URL (`/client/#/dashboard`). `CLOUDSTACK_USAGE_START_DATE` controls the beginning of cumulative usage history; use the CloudStack setup date, or leave it at `1970-01-01` to include all retained records.
+Fill in `CLOUDSTACK_API_KEY` and `CLOUDSTACK_SECRET_KEY`.
 
-## Run the backend
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:3000.
+
+## Run without Docker
+
+Backend:
 
 ```bash
 cd backend
@@ -23,10 +30,11 @@ uv sync
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-## Run the frontend
+Frontend:
 
 ```bash
 cd frontend
+npm install
 npm run dev
 ```
 

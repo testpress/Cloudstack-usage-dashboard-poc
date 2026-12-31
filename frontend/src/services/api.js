@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || `https://backend.tijzfbz6v2um.opentunnel.xyz`
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 async function get(path, message) {
   const response = await fetch(`${API_BASE}${path}`)
